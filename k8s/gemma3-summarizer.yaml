@@ -1,0 +1,112 @@
+################################################################################
+# Gemma 3 4B summarizer (llama.cpp server) — UAT
+#
+# Everything here is new and named gemma3-summarizer-uat; nothing existing in
+# echo-uat is modified. Applied by this repo's Jenkinsfile, which also:
+#   - replaces IMAGE_PLACEHOLDER below with the freshly built ECR image
+#   - creates the Secret gemma3-summarizer-uat-api-key from a Jenkins credential
+#
+# Internal only: ClusterIP Service, no Ingress / LoadBalancer.
+# Access for testing:
+#   kubectl port-forward svc/gemma3-summarizer-uat 8080:8080 -n echo-uat
+################################################################################
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gemma3-summarizer-uat
+  namespace: echo-uat
+  labels:
+    app: gemma3-summarizer-uat
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate            # never run two copies at once (each needs ~5 GB RAM)
+  selector:
+    matchLabels:
+      app: gemma3-summarizer-uat
+  template:
+    metadata:
+      labels:
+        app: gemma3-summarizer-uat
+    spec:
+      terminationGracePeriodSeconds: 30
+      # Same scheduling as the other echo-uat workloads (shared Spot node group).
+      nodeSelector:
+        eks.amazonaws.com/capacityType: SPOT
+      tolerations:
+        - key: capacityType
+          operator: Equal
+          value: spot
+          effect: NoSchedule
+      containers:
+        - name: llama-server
+          image: IMAGE_PLACEHOLDER    # set by Jenkins at deploy time
+          imagePullPolicy: IfNotPresent
+          args:
+            - "--model"
+            - "/models/gemma-3-4b-it-Q4_K_M.gguf"
+            - "--alias"
+            - "gemma-3-4b-it"
+            - "--ctx-size"
+            - "8192"          # max tokens of conversation + summary per request
+            - "--parallel"
+            - "1"             # one request at a time (predictable latency on CPU)
+            - "--threads"
+            - "4"             # keep equal to the CPU limit below
+            - "--n-predict"
+            - "1024"          # hard cap on generated tokens
+            - "--jinja"       # use Gemma's own chat template from the GGUF
+          env:
+            - name: LLAMA_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gemma3-summarizer-uat-api-key
+                  key: LLAMA_API_KEY
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: "2"
+              memory: 5Gi
+            limits:
+              cpu: "4"
+              memory: 6Gi
+          # /health needs no API key; returns 503 while the model is loading.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60      # allow up to 10 min to load
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 5       # generous: a long summary keeps the CPU busy
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gemma3-summarizer-uat
+  namespace: echo-uat
+  labels:
+    app: gemma3-summarizer-uat
+spec:
+  type: ClusterIP
+  selector:
+    app: gemma3-summarizer-uat
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
