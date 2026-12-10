@@ -1,0 +1,434 @@
+[
+  {
+    "id": "en-01",
+    "language": "English",
+    "script": "Latin",
+    "summary_language": "English",
+    "summary_script": "Latin",
+    "key_facts": ["48213", "2499", "77120"],
+    "english_gist": "Customer received size 9 instead of size 10 shoes (order 48213, Rs 2,499). Size 10 out of stock, so customer chose a refund. Courier pickup Thursday 10 AM-2 PM; Rs 2,499 refunded to UPI within 5-7 business days after the shoes reach the warehouse; return request RT-77120.",
+    "conversation": [
+      {"role": "user", "text": "Hi, I received the running shoes from order 48213 but they're size 9 and I ordered size 10."},
+      {"role": "assistant", "text": "I'm sorry about that! I can see order 48213 for Stride Pro running shoes, size 10, paid ₹2,499. Would you like an exchange or a refund?"},
+      {"role": "user", "text": "Size 10 is out of stock now, right? Then I'll take a refund."},
+      {"role": "assistant", "text": "Yes, size 10 is currently unavailable. I've started a return for you. A courier will pick up the shoes on Thursday between 10 AM and 2 PM."},
+      {"role": "user", "text": "Okay. When will I get my money?"},
+      {"role": "assistant", "text": "Once the shoes reach our warehouse, ₹2,499 will be refunded to your original UPI payment method within 5–7 business days. Your return request number is RT-77120."},
+      {"role": "user", "text": "Great, thanks."}
+    ]
+  },
+  {
+    "id": "hi-01",
+    "language": "Hindi",
+    "script": "Devanagari",
+    "summary_language": "Hindi",
+    "summary_script": "Devanagari",
+    "key_facts": ["5000", "302915"],
+    "english_gist": "ATM withdrawal of Rs 5,000 failed on the 12th around 7 PM but the account (ending 4471) was debited. Complaint 302915 registered. Amount will be auto-reversed within 5 working days per RBI rules; Rs 100/day compensation if delayed.",
+    "conversation": [
+      {"role": "user", "text": "नमस्ते, कल मैंने ATM से ₹5,000 निकालने की कोशिश की, पैसे नहीं निकले लेकिन मेरे खाते से कट गए।"},
+      {"role": "assistant", "text": "असुविधा के लिए खेद है। कृपया अपने खाते के आखिरी 4 अंक और लेन-देन की तारीख बताइए।"},
+      {"role": "user", "text": "खाते के आखिरी अंक 4471 हैं, और यह 12 तारीख को शाम लगभग 7 बजे हुआ था।"},
+      {"role": "assistant", "text": "धन्यवाद। मुझे ₹5,000 का यह असफल लेन-देन दिख रहा है। मैंने आपकी शिकायत दर्ज कर दी है, शिकायत संख्या 302915 है।"},
+      {"role": "user", "text": "पैसा वापस कब तक आएगा?"},
+      {"role": "assistant", "text": "RBI के नियमों के अनुसार राशि 5 कार्य दिवसों के भीतर आपके खाते में अपने आप वापस आ जाएगी। अगर देरी होती है, तो बैंक आपको हर दिन ₹100 का मुआवज़ा देगा।"},
+      {"role": "user", "text": "ठीक है, धन्यवाद।"}
+    ]
+  },
+  {
+    "id": "pa-01",
+    "language": "Punjabi",
+    "script": "Gurmukhi",
+    "summary_language": "Punjabi",
+    "summary_script": "Gurmukhi",
+    "key_facts": ["299", "884120"],
+    "english_gist": "Customer recharged Rs 299 in the morning but data was not activated (transaction ID 884120). Payment was received; a technical fault blocked activation. Agent activated the 28-day plan with 2 GB/day and added 5 GB free bonus data valid for 7 days as compensation.",
+    "conversation": [
+      {"role": "user", "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ, ਮੈਂ ਅੱਜ ਸਵੇਰੇ ₹299 ਦਾ ਰੀਚਾਰਜ ਕੀਤਾ ਸੀ ਪਰ ਮੇਰਾ ਡਾਟਾ ਅਜੇ ਤੱਕ ਚਾਲੂ ਨਹੀਂ ਹੋਇਆ।"},
+      {"role": "assistant", "text": "ਤੁਹਾਨੂੰ ਹੋਈ ਪਰੇਸ਼ਾਨੀ ਲਈ ਮੁਆਫ਼ੀ ਚਾਹੁੰਦੇ ਹਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ID ਦੱਸੋ।"},
+      {"role": "user", "text": "ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ID 884120 ਹੈ।"},
+      {"role": "assistant", "text": "ਧੰਨਵਾਦ। ਤੁਹਾਡਾ ਭੁਗਤਾਨ ਸਾਨੂੰ ਮਿਲ ਗਿਆ ਹੈ, ਪਰ ਤਕਨੀਕੀ ਖ਼ਰਾਬੀ ਕਾਰਨ ਪਲਾਨ ਚਾਲੂ ਨਹੀਂ ਹੋਇਆ। ਮੈਂ ਹੁਣੇ ਤੁਹਾਡਾ 28 ਦਿਨਾਂ ਵਾਲਾ ਪਲਾਨ, ਰੋਜ਼ਾਨਾ 2GB ਡਾਟਾ ਨਾਲ, ਚਾਲੂ ਕਰ ਦਿੱਤਾ ਹੈ।"},
+      {"role": "user", "text": "ਹਾਂ, ਹੁਣ ਡਾਟਾ ਚੱਲ ਰਿਹਾ ਹੈ। ਪਰ ਸਵੇਰ ਦਾ ਸਮਾਂ ਤਾਂ ਖ਼ਰਾਬ ਹੋ ਗਿਆ।"},
+      {"role": "assistant", "text": "ਇਸ ਦੇਰੀ ਲਈ ਅਸੀਂ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਮੁਫ਼ਤ 5GB ਵਾਧੂ ਡਾਟਾ ਜੋੜ ਦਿੱਤਾ ਹੈ, ਜੋ 7 ਦਿਨਾਂ ਲਈ ਵੈਧ ਹੈ।"},
+      {"role": "user", "text": "ਬਹੁਤ ਧੰਨਵਾਦ ਜੀ।"}
+    ]
+  },
+  {
+    "id": "ar-01",
+    "language": "Arabic",
+    "script": "Arabic",
+    "summary_language": "Arabic",
+    "summary_script": "Arabic",
+    "key_facts": ["562781", "380"],
+    "english_gist": "Customer changed flight Riyadh to Dubai (booking 562781) from Thursday 9 AM to Saturday 7 PM. Change fee 150 riyals plus 230 riyals fare difference; total 380 riyals charged to the saved card. New booking confirmed; boarding pass sent by email.",
+    "conversation": [
+      {"role": "user", "text": "السلام عليكم، أريد تغيير موعد رحلتي من الرياض إلى دبي. رقم الحجز 562781."},
+      {"role": "assistant", "text": "وعليكم السلام. وجدت حجزك على الرحلة المقررة يوم الخميس الساعة 9 صباحًا. إلى أي موعد تريد التغيير؟"},
+      {"role": "user", "text": "أريد السفر يوم السبت بدلاً من الخميس، في المساء إن أمكن."},
+      {"role": "assistant", "text": "تتوفر رحلة يوم السبت الساعة 7 مساءً. رسوم تغيير الموعد 150 ريالًا، بالإضافة إلى فرق السعر 230 ريالًا. هل توافق؟"},
+      {"role": "user", "text": "نعم، موافق. هل يمكنني الدفع بالبطاقة نفسها؟"},
+      {"role": "assistant", "text": "نعم، تم خصم المبلغ الإجمالي 380 ريالًا من بطاقتك المسجلة، وتم تأكيد الحجز الجديد. ستصلك بطاقة الصعود إلى الطائرة عبر البريد الإلكتروني."},
+      {"role": "user", "text": "شكرًا جزيلًا."}
+    ]
+  },
+  {
+    "id": "ur-01",
+    "language": "Urdu",
+    "script": "Arabic",
+    "summary_language": "Urdu",
+    "summary_script": "Arabic",
+    "key_facts": ["73514", "450"],
+    "english_gist": "Food order 73514 arrived without the chicken biryani (naan and cold drink arrived). Offered re-delivery in 30 minutes or refund; customer chose refund. Rs 450 refunded to wallet immediately plus a 20% discount coupon for the next order.",
+    "conversation": [
+      {"role": "user", "text": "السلام علیکم، میرا آرڈر نمبر 73514 ابھی ملا ہے لیکن اس میں چکن بریانی نہیں ہے۔"},
+      {"role": "assistant", "text": "وعلیکم السلام، اس غلطی کے لیے معذرت۔ میں دیکھ رہا ہوں کہ آپ کے آرڈر میں ایک چکن بریانی، دو نان اور ایک کولڈ ڈرنک شامل تھی۔"},
+      {"role": "user", "text": "جی، نان اور کولڈ ڈرنک آ گئے ہیں، صرف بریانی نہیں آئی۔"},
+      {"role": "assistant", "text": "میں آپ کو دو آپشن دے سکتا ہوں: بریانی دوبارہ 30 منٹ میں بھیج دی جائے، یا اس کی رقم 450 روپے واپس کر دی جائے۔"},
+      {"role": "user", "text": "اب بہت دیر ہو گئی ہے، پیسے واپس کر دیں۔"},
+      {"role": "assistant", "text": "ٹھیک ہے، 450 روپے آپ کے والٹ میں فوراً واپس کر دیے گئے ہیں۔ ساتھ ہی اگلے آرڈر پر 20 فیصد رعایت کا کوپن بھی دیا گیا ہے۔"},
+      {"role": "user", "text": "شکریہ۔"}
+    ]
+  },
+  {
+    "id": "bn-01",
+    "language": "Bengali",
+    "script": "Bengali",
+    "summary_language": "Bengali",
+    "summary_script": "Bengali",
+    "key_facts": ["3820", "110457823", "5521"],
+    "english_gist": "Electricity bill came to Rs 3,820 instead of the usual ~Rs 1,200 (consumer number 110457823). Meter was not read, so the bill was estimated. Re-reading request 5521 raised; customer need not pay until a corrected bill; staff will read the meter within 3 days and the new bill will be sent by SMS.",
+    "conversation": [
+      {"role": "user", "text": "নমস্কার, এই মাসে আমার বিদ্যুতের বিল ₹3,820 এসেছে, অথচ সাধারণত ₹1,200-এর মতো আসে।"},
+      {"role": "assistant", "text": "নমস্কার। অনুগ্রহ করে আপনার কনজিউমার নম্বরটি বলুন, আমি বিলটি পরীক্ষা করে দেখছি।"},
+      {"role": "user", "text": "কনজিউমার নম্বর 110457823।"},
+      {"role": "assistant", "text": "ধন্যবাদ। দেখা যাচ্ছে এই মাসে মিটার রিডিং নেওয়া হয়নি, তাই আনুমানিক রিডিং দিয়ে বিল তৈরি হয়েছে। আমি সঠিক রিডিংয়ের জন্য একটি অনুরোধ নথিভুক্ত করেছি, অনুরোধ নম্বর 5521।"},
+      {"role": "user", "text": "তাহলে কি এখন এই বিল দিতে হবে?"},
+      {"role": "assistant", "text": "না, সংশোধিত বিল না আসা পর্যন্ত আপনাকে দিতে হবে না। আমাদের কর্মী 3 দিনের মধ্যে মিটার রিডিং নিতে আসবেন, এবং নতুন বিল এসএমএসে পাঠানো হবে।"},
+      {"role": "user", "text": "ঠিক আছে, ধন্যবাদ।"}
+    ]
+  },
+  {
+    "id": "ta-01",
+    "language": "Tamil",
+    "script": "Tamil",
+    "summary_language": "Tamil",
+    "summary_script": "Tamil",
+    "key_facts": ["90731", "600"],
+    "english_gist": "Customer booked a cardiologist appointment with Dr. Rajesh Kumar for Wednesday 11 AM. Booking number 90731, consultation fee Rs 600. Bring old ECG and blood test reports and arrive 15 minutes early.",
+    "conversation": [
+      {"role": "user", "text": "வணக்கம், நான் இதய நிபுணரிடம் ஒரு சந்திப்பு முன்பதிவு செய்ய வேண்டும்."},
+      {"role": "assistant", "text": "வணக்கம்! டாக்டர் ராஜேஷ் குமார் அவர்கள் திங்கள் மற்றும் புதன்கிழமைகளில் காலை 10 மணி முதல் மதியம் 1 மணி வரை கிடைப்பார். எந்த நாள் உங்களுக்கு வசதியாக இருக்கும்?"},
+      {"role": "user", "text": "புதன்கிழமை காலை 11 மணிக்கு கிடைக்குமா?"},
+      {"role": "assistant", "text": "ஆம், புதன்கிழமை காலை 11 மணிக்கு உங்கள் சந்திப்பு உறுதி செய்யப்பட்டது. உங்கள் முன்பதிவு எண் 90731. ஆலோசனைக் கட்டணம் ₹600."},
+      {"role": "user", "text": "பழைய பரிசோதனை அறிக்கைகளை கொண்டு வர வேண்டுமா?"},
+      {"role": "assistant", "text": "ஆம், உங்கள் பழைய ECG மற்றும் இரத்தப் பரிசோதனை அறிக்கைகளை கொண்டு வாருங்கள். சந்திப்பு நேரத்திற்கு 15 நிமிடங்கள் முன்பாக வரவும்."},
+      {"role": "user", "text": "சரி, நன்றி."}
+    ]
+  },
+  {
+    "id": "te-01",
+    "language": "Telugu",
+    "script": "Telugu",
+    "summary_language": "Telugu",
+    "summary_script": "Telugu",
+    "key_facts": ["640028", "48000"],
+    "english_gist": "Health insurance claim 640028 approved for Rs 48,000 but the hospital discharge summary is missing. Customer can upload it in the app or email it; customer will upload today. Payment to bank account within 7 working days after the document is received.",
+    "conversation": [
+      {"role": "user", "text": "నమస్కారం, నా ఆరోగ్య బీమా క్లెయిమ్ స్థితి తెలుసుకోవాలనుకుంటున్నాను. క్లెయిమ్ నంబర్ 640028."},
+      {"role": "assistant", "text": "నమస్కారం. మీ క్లెయిమ్ కింద ₹48,000 మొత్తానికి ఆమోదం లభించింది, కానీ ఆసుపత్రి డిశ్చార్జ్ సారాంశం ఇంకా అందలేదు."},
+      {"role": "user", "text": "ఆ పత్రాన్ని ఎలా పంపాలి?"},
+      {"role": "assistant", "text": "మీరు దాన్ని మా యాప్‌లో \"పత్రాలు అప్‌లోడ్ చేయండి\" విభాగంలో అప్‌లోడ్ చేయవచ్చు, లేదా claims@example.com కు ఇమెయిల్ చేయవచ్చు."},
+      {"role": "user", "text": "ఈరోజే అప్‌లోడ్ చేస్తాను. డబ్బు ఎప్పుడు వస్తుంది?"},
+      {"role": "assistant", "text": "పత్రం అందిన తర్వాత 7 పని దినాల్లో ₹48,000 మీ బ్యాంక్ ఖాతాలో జమ చేయబడుతుంది."},
+      {"role": "user", "text": "సరే, ధన్యవాదాలు."}
+    ]
+  },
+  {
+    "id": "mr-01",
+    "language": "Marathi",
+    "script": "Devanagari",
+    "summary_language": "Marathi",
+    "summary_script": "Devanagari",
+    "key_facts": ["22198", "853"],
+    "english_gist": "Gas cylinder booked 10 days ago (booking 22198) not delivered due to low distributor stock. Booking marked urgent; delivery by 6 PM tomorrow. Online payment of Rs 853 received; nothing extra to pay at delivery.",
+    "conversation": [
+      {"role": "user", "text": "नमस्कार, मी 10 दिवसांपूर्वी गॅस सिलेंडर बुक केला होता, पण अजून डिलिव्हरी झालेली नाही. बुकिंग क्रमांक 22198 आहे."},
+      {"role": "assistant", "text": "नमस्कार. उशीर झाल्याबद्दल क्षमस्व. तुमच्या भागातील वितरकाकडे साठा कमी असल्यामुळे डिलिव्हरी उशिरा होत आहे."},
+      {"role": "user", "text": "मग सिलेंडर कधी मिळेल? घरी गॅस संपला आहे."},
+      {"role": "assistant", "text": "मी तुमची बुकिंग तातडीची म्हणून नोंदवली आहे. उद्या संध्याकाळी 6 वाजेपर्यंत सिलेंडर तुमच्या घरी पोहोचेल."},
+      {"role": "user", "text": "पैसे ऑनलाइन भरले आहेत, ते बरोबर आहे ना?"},
+      {"role": "assistant", "text": "हो, तुमचे ₹853 चे ऑनलाइन पेमेंट मिळाले आहे. डिलिव्हरीच्या वेळी काहीही अतिरिक्त पैसे देण्याची गरज नाही."},
+      {"role": "user", "text": "ठीक आहे, धन्यवाद."}
+    ]
+  },
+  {
+    "id": "gu-01",
+    "language": "Gujarati",
+    "script": "Gujarati",
+    "summary_language": "Gujarati",
+    "summary_script": "Gujarati",
+    "key_facts": ["3390415", "7781", "6500"],
+    "english_gist": "Parcel (tracking 3390415) stuck for 8 days, last scanned at the Ahmedabad hub; it contained a Rs 6,500 mobile phone. Investigation case 7781 opened with an update within 48 hours; if not found, full Rs 6,500 compensation within 10 working days under insurance.",
+    "conversation": [
+      {"role": "user", "text": "નમસ્તે, મારું પાર્સલ 8 દિવસથી અટકેલું છે. ટ્રેકિંગ નંબર 3390415 છે."},
+      {"role": "assistant", "text": "નમસ્તે. તપાસ કરતાં જણાય છે કે તમારું પાર્સલ છેલ્લે અમદાવાદ હબમાં સ્કેન થયું હતું અને ત્યાર બાદ તેની કોઈ માહિતી નથી."},
+      {"role": "user", "text": "એમાં મારા દીકરા માટે ₹6,500 નો મોબાઇલ ફોન હતો."},
+      {"role": "assistant", "text": "હું સમજું છું. મેં આ પાર્સલ માટે તપાસ શરૂ કરી છે, કેસ નંબર 7781 છે. 48 કલાકમાં તમને અપડેટ મળશે."},
+      {"role": "user", "text": "અને જો પાર્સલ ન મળે તો?"},
+      {"role": "assistant", "text": "જો પાર્સલ ન મળે, તો તમારા વીમા કવર મુજબ ₹6,500 નું પૂરું વળતર 10 કાર્યકારી દિવસમાં આપવામાં આવશે."},
+      {"role": "user", "text": "સારું, આભાર."}
+    ]
+  },
+  {
+    "id": "es-01",
+    "language": "Spanish",
+    "script": "Latin",
+    "summary_language": "Spanish",
+    "summary_script": "Latin",
+    "key_facts": ["15834", "320"],
+    "english_gist": "Customer cancelled a 2-night hotel booking in Valencia (reservation 15834, 14-16 March, double room) because their flight was cancelled. More than 48 hours' notice, so no penalty; full 320 euros refunded to card within 3-5 business days; confirmation emailed.",
+    "conversation": [
+      {"role": "user", "text": "Hola, necesito cancelar mi reserva de hotel en Valencia. El número de reserva es 15834."},
+      {"role": "assistant", "text": "Hola. Veo su reserva de dos noches, del 14 al 16 de marzo, en habitación doble. ¿Puedo saber el motivo de la cancelación?"},
+      {"role": "user", "text": "Mi vuelo fue cancelado y ya no puedo viajar en esas fechas."},
+      {"role": "assistant", "text": "Lo siento mucho. Como está cancelando con más de 48 horas de antelación, no se aplica ninguna penalización. Se le reembolsarán los 320 euros completos."},
+      {"role": "user", "text": "¿Cuánto tarda el reembolso?"},
+      {"role": "assistant", "text": "El reembolso aparecerá en su tarjeta en un plazo de 3 a 5 días hábiles. Acabo de enviarle la confirmación de cancelación por correo electrónico."},
+      {"role": "user", "text": "Perfecto, muchas gracias."}
+    ]
+  },
+  {
+    "id": "fr-01",
+    "language": "French",
+    "script": "Latin",
+    "summary_language": "French",
+    "summary_script": "Latin",
+    "key_facts": ["552904", "8817"],
+    "english_gist": "Internet down since last night (customer 552904); fibre line fault found, router restarts did not help. Technician visit tomorrow 2-6 PM, ticket 8817. A 15 euro credit will be applied to the next bill.",
+    "conversation": [
+      {"role": "user", "text": "Bonjour, ma connexion internet ne fonctionne plus depuis hier soir. Mon numéro client est 552904."},
+      {"role": "assistant", "text": "Bonjour. Je vérifie votre ligne... Je constate une panne sur votre ligne fibre. Avez-vous déjà redémarré votre box ?"},
+      {"role": "user", "text": "Oui, deux fois, mais le voyant reste rouge."},
+      {"role": "assistant", "text": "Merci. J'ai programmé la visite d'un technicien pour demain entre 14 h et 18 h. Le numéro de votre ticket est 8817."},
+      {"role": "user", "text": "D'accord. Est-ce que je serai remboursé pour ces jours sans internet ?"},
+      {"role": "assistant", "text": "Oui, un avoir de 15 euros sera appliqué automatiquement sur votre prochaine facture pour compenser l'interruption."},
+      {"role": "user", "text": "Très bien, merci."}
+    ]
+  },
+  {
+    "id": "de-01",
+    "language": "German",
+    "script": "Latin",
+    "summary_language": "German",
+    "summary_script": "Latin",
+    "key_facts": ["70412", "9043"],
+    "english_gist": "Customer cancelled gym membership (contract 70412). One-month notice to month end, so membership ends 31 May; 39 euro monthly fee still charged for April and May. Written confirmation within 24 hours by email with reference 9043.",
+    "conversation": [
+      {"role": "user", "text": "Guten Tag, ich möchte meine Mitgliedschaft im Fitnessstudio kündigen. Meine Vertragsnummer ist 70412."},
+      {"role": "assistant", "text": "Guten Tag. Ihr Vertrag hat eine Kündigungsfrist von einem Monat zum Monatsende. Die Mitgliedschaft würde also am 31. Mai enden."},
+      {"role": "user", "text": "Muss ich bis dahin weiter zahlen?"},
+      {"role": "assistant", "text": "Ja, der Monatsbeitrag von 39 Euro wird noch für April und Mai abgebucht. Danach erfolgen keine weiteren Abbuchungen."},
+      {"role": "user", "text": "Okay, bitte kündigen Sie."},
+      {"role": "assistant", "text": "Die Kündigung ist erfasst. Sie erhalten innerhalb von 24 Stunden eine schriftliche Bestätigung per E-Mail mit der Referenznummer 9043."},
+      {"role": "user", "text": "Danke schön."}
+    ]
+  },
+  {
+    "id": "pt-01",
+    "language": "Portuguese",
+    "script": "Latin",
+    "summary_language": "Portuguese",
+    "summary_script": "Latin",
+    "key_facts": ["1250", "448127"],
+    "english_gist": "Customer sent a PIX transfer of R$ 1,250 to the wrong person by typing the wrong key (not a scam). Return request opened with the recipient's bank, protocol 448127. No guarantee of return since the recipient must agree; answer within 7 business days.",
+    "conversation": [
+      {"role": "user", "text": "Olá, fiz um PIX de R$ 1.250 para a pessoa errada hoje de manhã. O que posso fazer?"},
+      {"role": "assistant", "text": "Olá. Sinto muito pelo ocorrido. Você digitou a chave PIX errada ou foi vítima de golpe?"},
+      {"role": "user", "text": "Digitei a chave errada, foi um erro meu."},
+      {"role": "assistant", "text": "Entendi. Vou abrir uma solicitação de devolução junto ao banco do destinatário. O número do protocolo é 448127."},
+      {"role": "user", "text": "Tem garantia de que vou receber o dinheiro de volta?"},
+      {"role": "assistant", "text": "Não há garantia, pois depende de o destinatário aceitar a devolução. O banco dele vai entrar em contato com ele, e você receberá uma resposta em até 7 dias úteis."},
+      {"role": "user", "text": "Tudo bem, obrigado."}
+    ]
+  },
+  {
+    "id": "ru-01",
+    "language": "Russian",
+    "script": "Cyrillic",
+    "summary_language": "Russian",
+    "summary_script": "Cyrillic",
+    "key_facts": ["610233", "300"],
+    "english_gist": "Order 610233 is three days late because it was stuck at a sorting centre. Now shipped; expected delivery Friday, courier will call an hour before. Customer needed it as a holiday gift; 300 bonus points credited as compensation.",
+    "conversation": [
+      {"role": "user", "text": "Здравствуйте, мой заказ 610233 должен был прийти три дня назад, но его до сих пор нет."},
+      {"role": "assistant", "text": "Здравствуйте. Приношу извинения за задержку. Ваш заказ задержался в сортировочном центре из-за большого объёма посылок."},
+      {"role": "user", "text": "И когда его теперь доставят?"},
+      {"role": "assistant", "text": "Заказ уже отправлен дальше, ожидаемая дата доставки — пятница. Курьер позвонит вам за час до приезда."},
+      {"role": "user", "text": "Неприятно, конечно, я ждал этот подарок к празднику."},
+      {"role": "assistant", "text": "Понимаю вас. В качестве компенсации я начислил вам 300 бонусных баллов, которые можно использовать при следующей покупке."},
+      {"role": "user", "text": "Ладно, спасибо."}
+    ]
+  },
+  {
+    "id": "id-01",
+    "language": "Indonesian",
+    "script": "Latin",
+    "summary_language": "Indonesian",
+    "summary_script": "Latin",
+    "key_facts": ["271904", "33000"],
+    "english_gist": "Ride-hailing trip 271904 charged Rp 85,000 vs an estimate of Rp 52,000 because the driver took a longer route. Difference of Rp 33,000 refunded to the e-wallet immediately; driver warned.",
+    "conversation": [
+      {"role": "user", "text": "Halo, saya baru saja selesai perjalanan dan ditagih Rp 85.000, padahal perkiraan di aplikasi hanya Rp 52.000."},
+      {"role": "assistant", "text": "Halo, mohon maaf atas ketidaknyamanannya. Boleh saya minta ID perjalanan Anda?"},
+      {"role": "user", "text": "ID perjalanannya 271904."},
+      {"role": "assistant", "text": "Terima kasih. Saya lihat pengemudi mengambil rute yang lebih jauh karena salah membaca peta. Kami akan mengembalikan selisihnya sebesar Rp 33.000 ke saldo dompet digital Anda."},
+      {"role": "user", "text": "Kapan uangnya masuk?"},
+      {"role": "assistant", "text": "Dana sudah dikembalikan sekarang dan akan terlihat di saldo Anda dalam beberapa menit. Kami juga sudah memberikan peringatan kepada pengemudi."},
+      {"role": "user", "text": "Oke, terima kasih."}
+    ]
+  },
+  {
+    "id": "zh-01",
+    "language": "Chinese (Simplified)",
+    "script": "Han",
+    "summary_language": "Chinese (Simplified)",
+    "summary_script": "Han",
+    "key_facts": ["583306"],
+    "english_gist": "Phone bought 8 months ago shows a green line on the screen. Still under the 1-year warranty, so repair is free. Repair order 583306 created; take the phone to the nearest service centre; repair takes about 3 working days and an SMS will be sent when ready.",
+    "conversation": [
+      {"role": "user", "text": "你好，我的手机屏幕突然出现了一条绿线，手机才买了八个月。"},
+      {"role": "assistant", "text": "您好，很抱歉给您带来不便。您的手机仍在一年保修期内，屏幕问题属于保修范围。"},
+      {"role": "user", "text": "那维修需要付钱吗？"},
+      {"role": "assistant", "text": "不需要，保修期内免费维修。我已经为您创建了维修单，单号是 583306。您可以把手机送到最近的服务中心。"},
+      {"role": "user", "text": "大概要修多久？"},
+      {"role": "assistant", "text": "一般需要 3 个工作日。修好后我们会发短信通知您取机。"},
+      {"role": "user", "text": "好的，谢谢。"}
+    ]
+  },
+  {
+    "id": "ja-01",
+    "language": "Japanese",
+    "script": "Japanese",
+    "summary_language": "Japanese",
+    "summary_script": "Japanese",
+    "key_facts": ["4127"],
+    "english_gist": "Customer changed restaurant reservation 4127 (Saturday 19:00, 4 people) to 6 people. No table for 6 at 19:00, so it was moved to Saturday 19:30 for 6 people; confirmation email sent.",
+    "conversation": [
+      {"role": "user", "text": "こんにちは。土曜日の夜の予約を変更したいです。予約番号は4127です。"},
+      {"role": "assistant", "text": "こんにちは。土曜日19時、4名様のご予約を確認しました。どのように変更されますか？"},
+      {"role": "user", "text": "人数を6名に増やしたいのですが、可能でしょうか？"},
+      {"role": "assistant", "text": "確認いたします。19時は6名様のお席がございませんが、19時30分でしたらご用意できます。"},
+      {"role": "user", "text": "では19時30分でお願いします。"},
+      {"role": "assistant", "text": "かしこまりました。土曜日19時30分、6名様に変更いたしました。確認メールをお送りしましたので、ご確認ください。"},
+      {"role": "user", "text": "ありがとうございます。"}
+    ]
+  },
+  {
+    "id": "ko-01",
+    "language": "Korean",
+    "script": "Hangul",
+    "summary_language": "Korean",
+    "summary_script": "Hangul",
+    "key_facts": ["902615", "66000"],
+    "english_gist": "Customer requested a refund for an online English course (order 902615, 99,000 won) after taking 10 of 30 lessons. Full refund not possible; partial refund of 66,000 won approved, back to the card in 3-5 business days.",
+    "conversation": [
+      {"role": "user", "text": "안녕하세요. 지난주에 결제한 온라인 영어 강의를 환불받고 싶어요. 주문번호는 902615입니다."},
+      {"role": "assistant", "text": "안녕하세요. 확인해 보니 강의 가격은 99,000원이고, 전체 30강 중 10강을 수강하셨습니다."},
+      {"role": "user", "text": "그럼 전액 환불은 안 되나요?"},
+      {"role": "assistant", "text": "죄송하지만 수강하신 부분을 제외하고 환불이 가능합니다. 환불 금액은 66,000원입니다."},
+      {"role": "user", "text": "알겠습니다. 그렇게 진행해 주세요."},
+      {"role": "assistant", "text": "환불 신청이 완료되었습니다. 카드사 사정에 따라 3~5영업일 내에 결제하신 카드로 환불됩니다."},
+      {"role": "user", "text": "감사합니다."}
+    ]
+  },
+  {
+    "id": "hinglish-01",
+    "language": "Hinglish (Hindi-English, Latin script)",
+    "script": "Latin",
+    "summary_language": "English",
+    "summary_script": "Latin",
+    "key_facts": ["55190", "640"],
+    "english_gist": "Food order 55190 arrived 1 hour late and cold because the delivery partner's bike broke down. Order value Rs 640. Agent first offered a 50% refund (Rs 320); customer asked for a full refund, which was approved: Rs 640 back to the original payment method in 3-5 days.",
+    "conversation": [
+      {"role": "user", "text": "Hi, mera order 55190 abhi aaya hai, 1 ghanta late aur khana bilkul thanda hai."},
+      {"role": "assistant", "text": "Sorry for the delay! Main check kar raha hoon... aapka order restaurant se time pe nikla tha, lekin delivery partner ki bike kharab ho gayi thi."},
+      {"role": "user", "text": "Wo sab theek hai, par thanda khana kaun khayega? Order ₹640 ka tha."},
+      {"role": "assistant", "text": "Bilkul samajh sakta hoon. Main aapko ₹320 ka refund de raha hoon, jo 50% hai, aapke original payment method mein."},
+      {"role": "user", "text": "Sirf 50%? Mujhe full refund chahiye."},
+      {"role": "assistant", "text": "Aapki baat samajh kar maine baaki ₹320 bhi approve kar diye hain. Total ₹640 ka full refund 3-5 din mein aa jayega."},
+      {"role": "user", "text": "Theek hai, thanks."}
+    ]
+  },
+  {
+    "id": "hi-01-to-en",
+    "language": "Hindi",
+    "script": "Devanagari",
+    "summary_language": "English",
+    "summary_script": "Latin",
+    "key_facts": ["5000", "302915"],
+    "english_gist": "Cross-lingual: same as hi-01, summary requested in English.",
+    "conversation": [
+      {"role": "user", "text": "नमस्ते, कल मैंने ATM से ₹5,000 निकालने की कोशिश की, पैसे नहीं निकले लेकिन मेरे खाते से कट गए।"},
+      {"role": "assistant", "text": "असुविधा के लिए खेद है। कृपया अपने खाते के आखिरी 4 अंक और लेन-देन की तारीख बताइए।"},
+      {"role": "user", "text": "खाते के आखिरी अंक 4471 हैं, और यह 12 तारीख को शाम लगभग 7 बजे हुआ था।"},
+      {"role": "assistant", "text": "धन्यवाद। मुझे ₹5,000 का यह असफल लेन-देन दिख रहा है। मैंने आपकी शिकायत दर्ज कर दी है, शिकायत संख्या 302915 है।"},
+      {"role": "user", "text": "पैसा वापस कब तक आएगा?"},
+      {"role": "assistant", "text": "RBI के नियमों के अनुसार राशि 5 कार्य दिवसों के भीतर आपके खाते में अपने आप वापस आ जाएगी। अगर देरी होती है, तो बैंक आपको हर दिन ₹100 का मुआवज़ा देगा।"},
+      {"role": "user", "text": "ठीक है, धन्यवाद।"}
+    ]
+  },
+  {
+    "id": "pa-01-to-en",
+    "language": "Punjabi",
+    "script": "Gurmukhi",
+    "summary_language": "English",
+    "summary_script": "Latin",
+    "key_facts": ["299", "884120"],
+    "english_gist": "Cross-lingual: same as pa-01, summary requested in English.",
+    "conversation": [
+      {"role": "user", "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ, ਮੈਂ ਅੱਜ ਸਵੇਰੇ ₹299 ਦਾ ਰੀਚਾਰਜ ਕੀਤਾ ਸੀ ਪਰ ਮੇਰਾ ਡਾਟਾ ਅਜੇ ਤੱਕ ਚਾਲੂ ਨਹੀਂ ਹੋਇਆ।"},
+      {"role": "assistant", "text": "ਤੁਹਾਨੂੰ ਹੋਈ ਪਰੇਸ਼ਾਨੀ ਲਈ ਮੁਆਫ਼ੀ ਚਾਹੁੰਦੇ ਹਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ID ਦੱਸੋ।"},
+      {"role": "user", "text": "ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ID 884120 ਹੈ।"},
+      {"role": "assistant", "text": "ਧੰਨਵਾਦ। ਤੁਹਾਡਾ ਭੁਗਤਾਨ ਸਾਨੂੰ ਮਿਲ ਗਿਆ ਹੈ, ਪਰ ਤਕਨੀਕੀ ਖ਼ਰਾਬੀ ਕਾਰਨ ਪਲਾਨ ਚਾਲੂ ਨਹੀਂ ਹੋਇਆ। ਮੈਂ ਹੁਣੇ ਤੁਹਾਡਾ 28 ਦਿਨਾਂ ਵਾਲਾ ਪਲਾਨ, ਰੋਜ਼ਾਨਾ 2GB ਡਾਟਾ ਨਾਲ, ਚਾਲੂ ਕਰ ਦਿੱਤਾ ਹੈ।"},
+      {"role": "user", "text": "ਹਾਂ, ਹੁਣ ਡਾਟਾ ਚੱਲ ਰਿਹਾ ਹੈ। ਪਰ ਸਵੇਰ ਦਾ ਸਮਾਂ ਤਾਂ ਖ਼ਰਾਬ ਹੋ ਗਿਆ।"},
+      {"role": "assistant", "text": "ਇਸ ਦੇਰੀ ਲਈ ਅਸੀਂ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਮੁਫ਼ਤ 5GB ਵਾਧੂ ਡਾਟਾ ਜੋੜ ਦਿੱਤਾ ਹੈ, ਜੋ 7 ਦਿਨਾਂ ਲਈ ਵੈਧ ਹੈ।"},
+      {"role": "user", "text": "ਬਹੁਤ ਧੰਨਵਾਦ ਜੀ।"}
+    ]
+  },
+  {
+    "id": "ar-01-to-en",
+    "language": "Arabic",
+    "script": "Arabic",
+    "summary_language": "English",
+    "summary_script": "Latin",
+    "key_facts": ["562781", "380"],
+    "english_gist": "Cross-lingual: same as ar-01, summary requested in English.",
+    "conversation": [
+      {"role": "user", "text": "السلام عليكم، أريد تغيير موعد رحلتي من الرياض إلى دبي. رقم الحجز 562781."},
+      {"role": "assistant", "text": "وعليكم السلام. وجدت حجزك على الرحلة المقررة يوم الخميس الساعة 9 صباحًا. إلى أي موعد تريد التغيير؟"},
+      {"role": "user", "text": "أريد السفر يوم السبت بدلاً من الخميس، في المساء إن أمكن."},
+      {"role": "assistant", "text": "تتوفر رحلة يوم السبت الساعة 7 مساءً. رسوم تغيير الموعد 150 ريالًا، بالإضافة إلى فرق السعر 230 ريالًا. هل توافق؟"},
+      {"role": "user", "text": "نعم، موافق. هل يمكنني الدفع بالبطاقة نفسها؟"},
+      {"role": "assistant", "text": "نعم، تم خصم المبلغ الإجمالي 380 ريالًا من بطاقتك المسجلة، وتم تأكيد الحجز الجديد. ستصلك بطاقة الصعود إلى الطائرة عبر البريد الإلكتروني."},
+      {"role": "user", "text": "شكرًا جزيلًا."}
+    ]
+  },
+  {
+    "id": "en-01-to-hi",
+    "language": "English",
+    "script": "Latin",
+    "summary_language": "Hindi",
+    "summary_script": "Devanagari",
+    "key_facts": ["48213", "2499", "77120"],
+    "english_gist": "Cross-lingual: same as en-01, summary requested in Hindi.",
+    "conversation": [
+      {"role": "user", "text": "Hi, I received the running shoes from order 48213 but they're size 9 and I ordered size 10."},
+      {"role": "assistant", "text": "I'm sorry about that! I can see order 48213 for Stride Pro running shoes, size 10, paid ₹2,499. Would you like an exchange or a refund?"},
+      {"role": "user", "text": "Size 10 is out of stock now, right? Then I'll take a refund."},
+      {"role": "assistant", "text": "Yes, size 10 is currently unavailable. I've started a return for you. A courier will pick up the shoes on Thursday between 10 AM and 2 PM."},
+      {"role": "user", "text": "Okay. When will I get my money?"},
+      {"role": "assistant", "text": "Once the shoes reach our warehouse, ₹2,499 will be refunded to your original UPI payment method within 5–7 business days. Your return request number is RT-77120."},
+      {"role": "user", "text": "Great, thanks."}
+    ]
+  }
+]

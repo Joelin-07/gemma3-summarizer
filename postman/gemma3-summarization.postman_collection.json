@@ -1,0 +1,377 @@
+{
+  "info": {
+    "name": "Gemma 3 4B - Multilingual Conversation Summarization",
+    "description": "Tests the llama.cpp server running Gemma 3 4B in the echo-uat namespace, reached through kubectl port-forward.\n\n1. Start the port-forward and leave it running:\n   kubectl port-forward svc/gemma3-summarizer-uat 8080:8080 -n echo-uat\n2. Select the environment 'Gemma3 UAT (port-forward)' and paste the API key into apiKey (Current value).\n3. Run '1. Smoke checks' (send each request, or run the folder).\n4. Run '2. Evaluation' in the Collection Runner with data file postman/data/multilingual-conversations.json.\n   The model runs on CPU and handles one request at a time: expect about 30-90 s per row.\n\nThe system prompt used for evaluation is the collection variable 'systemPrompt'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "systemPrompt",
+      "value": "You summarize customer-support chatbot conversations.\nRead the entire conversation and write a summary in <LANGUAGE>.\nThe summary must state:\n- the customer's issue or request\n- important details such as names, order/ticket/reference numbers, amounts and dates\n- what the assistant did or offered\n- the final outcome and any next steps\nRules: copy all numbers and IDs exactly as they appear, using the same digits. Do not add information that is not in the conversation. Write 3 to 5 sentences of plain text, with no headings or bullet points.",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Smoke checks",
+      "item": [
+        {
+          "name": "Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 (model loaded)', () => pm.response.to.have.status(200));",
+                  "pm.test('status is ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Public endpoint (no API key). 200 = server up and model loaded; 503 = still loading."
+          }
+        },
+        {
+          "name": "Security check - request without API key is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401 without API key', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/chat/completions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "chat",
+                "completions"
+              ]
+            },
+            "description": "Proves the server requires the API key."
+          }
+        },
+        {
+          "name": "List models",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('model alias is served', () => {",
+                  "    const ids = (pm.response.json().data || []).map(m => m.id);",
+                  "    pm.expect(ids).to.include(pm.variables.get('modelName'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/models",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "models"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Summarize - single example (edit me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const choice = (pm.response.json().choices || [])[0] || {};",
+                  "const summary = ((choice.message || {}).content || '').trim();",
+                  "pm.test('summary is not empty', () => pm.expect(summary.length).to.be.above(20));",
+                  "console.log('SUMMARY:', summary);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"{{modelName}}\",\n  \"temperature\": 0.2,\n  \"max_tokens\": 300,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You summarize customer-support chatbot conversations.\\nRead the entire conversation and write a summary in English.\\nThe summary must state:\\n- the customer's issue or request\\n- important details such as names, order/ticket/reference numbers, amounts and dates\\n- what the assistant did or offered\\n- the final outcome and any next steps\\nRules: copy all numbers and IDs exactly as they appear, using the same digits. Do not add information that is not in the conversation. Write 3 to 5 sentences of plain text, with no headings or bullet points.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Conversation:\\nUser: Hi, my order 48213 arrived but the screen of the tablet is cracked.\\nAssistant: I'm very sorry! I can see order 48213, a Nova Tab 10 for Rs 18,999. Would you like a replacement or a refund?\\nUser: Replacement please, I need it for my daughter's online classes.\\nAssistant: Done. A replacement will be delivered by Saturday and the courier will collect the damaged tablet at the same time. Your case number is CS-55102.\\nUser: Thank you!\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/chat/completions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "chat",
+                "completions"
+              ]
+            },
+            "description": "A ready-made request you can edit by hand: paste any conversation and change the language in the system message. Expect 10-60 s on CPU."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Evaluation (Collection Runner + data file)",
+      "item": [
+        {
+          "name": "Summarize - dataset row",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Builds the request from the current row of the data file",
+                  "// postman/data/multilingual-conversations.json (Collection Runner).",
+                  "const row = pm.iterationData.toObject();",
+                  "",
+                  "if (!row.id || !Array.isArray(row.conversation)) {",
+                  "    console.warn('No data-file row. Run the \"2. Evaluation\" folder in the Collection Runner and select postman/data/multilingual-conversations.json as the data file.');",
+                  "    pm.execution.skipRequest();",
+                  "} else {",
+                  "    const transcript = row.conversation",
+                  "        .map(t => (t.role === 'assistant' ? 'Assistant' : 'User') + ': ' + t.text)",
+                  "        .join('\\n');",
+                  "",
+                  "    const systemPrompt = pm.collectionVariables.get('systemPrompt')",
+                  "        .replace('<LANGUAGE>', row.summary_language);",
+                  "",
+                  "    const body = {",
+                  "        model: pm.variables.get('modelName') || 'gemma-3-4b-it',",
+                  "        temperature: Number(pm.variables.get('temperature') || 0.2),",
+                  "        max_tokens: Number(pm.variables.get('maxTokens') || 400),",
+                  "        seed: 42,",
+                  "        stream: false,",
+                  "        messages: [",
+                  "            { role: 'system', content: systemPrompt },",
+                  "            { role: 'user', content: 'Conversation:\\n' + transcript }",
+                  "        ]",
+                  "    };",
+                  "    pm.variables.set('requestBody', JSON.stringify(body));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.toObject();",
+                  "const label = '[' + row.id + '] ' + row.language + ' -> ' + row.summary_language;",
+                  "",
+                  "// ---- helpers ---------------------------------------------------------------",
+                  "// Unicode ranges used to check that the summary is written in the expected script.",
+                  "const SCRIPT_RANGES = {",
+                  "    Latin:      'A-Za-zÀ-ɏ',",
+                  "    Devanagari: 'ऀ-ॿ',",
+                  "    Gurmukhi:   '਀-੿',",
+                  "    Gujarati:   '઀-૿',",
+                  "    Bengali:    'ঀ-৿',",
+                  "    Tamil:      '஀-௿',",
+                  "    Telugu:     'ఀ-౿',",
+                  "    Arabic:     '؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿',",
+                  "    Cyrillic:   'Ѐ-ӿ',",
+                  "    Han:        '㐀-䶿一-鿿',",
+                  "    Japanese:   '぀-ヿ㐀-䶿一-鿿',",
+                  "    Hangul:     'ᄀ-ᇿ㄰-㆏가-힯'",
+                  "};",
+                  "const ANY_LETTER = new RegExp('[' + Object.values(SCRIPT_RANGES).join('') + ']', 'g');",
+                  "const countMatches = (re, s) => (s.match(re) || []).length;",
+                  "",
+                  "// Models sometimes write numbers with native digits (e.g. Arabic ٤٨٢ or Devanagari ४८२)",
+                  "// or with thousands separators (2,499 / 2.499 / 2 499). Normalise both before comparing.",
+                  "const DIGIT_ZEROS = [0x0660, 0x06F0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0BE6, 0x0C66, 0xFF10];",
+                  "function normalizeNumbers(s) {",
+                  "    s = String(s).replace(/[٠-٩۰-۹०-९০-৯੦-੯૦-૯௦-௯౦-౯０-９]/g, ch => {",
+                  "        const c = ch.charCodeAt(0);",
+                  "        for (const zero of DIGIT_ZEROS) { if (c >= zero && c <= zero + 9) return String(c - zero); }",
+                  "        return ch;",
+                  "    });",
+                  "    return s.replace(/(\\d)[,.'٫٬   ](?=\\d)/g, '$1');",
+                  "}",
+                  "",
+                  "// ---- parse -----------------------------------------------------------------",
+                  "let json = {};",
+                  "try { json = pm.response.json(); } catch (e) { /* not JSON: tests below will fail */ }",
+                  "const choice = (json.choices && json.choices[0]) || {};",
+                  "const summary = ((choice.message && choice.message.content) || '').trim();",
+                  "const usage = json.usage || {};",
+                  "",
+                  "// ---- checks ----------------------------------------------------------------",
+                  "pm.test(label + ': HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test(label + ': summary is not empty', () => {",
+                  "    pm.expect(summary.length, 'summary length').to.be.above(20);",
+                  "});",
+                  "",
+                  "pm.test(label + ': finished normally (not cut off)', () => {",
+                  "    pm.expect(choice.finish_reason).to.eql('stop');",
+                  "});",
+                  "",
+                  "let scriptRatio = null;",
+                  "const ranges = SCRIPT_RANGES[row.summary_script];",
+                  "if (ranges) {",
+                  "    const target = countMatches(new RegExp('[' + ranges + ']', 'g'), summary);",
+                  "    const total = countMatches(ANY_LETTER, summary);",
+                  "    scriptRatio = total ? target / total : 0;",
+                  "    pm.test(label + ': written in ' + row.summary_script + ' script', () => {",
+                  "        pm.expect(scriptRatio, 'share of ' + row.summary_script + ' letters').to.be.at.least(0.6);",
+                  "    });",
+                  "}",
+                  "",
+                  "const facts = row.key_facts || [];",
+                  "const normalizedSummary = normalizeNumbers(summary);",
+                  "const missing = facts.filter(f => normalizedSummary.indexOf(normalizeNumbers(f)) === -1);",
+                  "pm.test(label + ': key facts present (' + facts.join(', ') + ')', () => {",
+                  "    pm.expect(missing, 'missing key facts').to.be.empty;",
+                  "});",
+                  "",
+                  "// ---- record ----------------------------------------------------------------",
+                  "const result = {",
+                  "    id: row.id,",
+                  "    language: row.language,",
+                  "    summary_language: row.summary_language,",
+                  "    latency_ms: pm.response.responseTime,",
+                  "    prompt_tokens: usage.prompt_tokens,",
+                  "    completion_tokens: usage.completion_tokens,",
+                  "    script_ratio: scriptRatio === null ? null : Number(scriptRatio.toFixed(2)),",
+                  "    missing_key_facts: missing,",
+                  "    summary: summary",
+                  "};",
+                  "console.log('RESULT ' + JSON.stringify(result));",
+                  "",
+                  "// \"Visualize\" tab of the response: summary next to the English reference gist.",
+                  "pm.visualizer.set(`",
+                  "<style>",
+                  "  body { font-family: sans-serif; padding: 8px; }",
+                  "  .box { border: 1px solid #ccc; border-radius: 6px; padding: 10px; margin: 6px 0 14px; white-space: pre-wrap; line-height: 1.5; }",
+                  "  .muted { color: #666; font-size: 12px; }",
+                  "</style>",
+                  "<h3>{{id}} &middot; {{language}} &rarr; {{summary_language}}</h3>",
+                  "<div class=\"muted\">{{latency_ms}} ms &middot; prompt {{prompt_tokens}} tokens &middot; summary {{completion_tokens}} tokens &middot; script ratio {{script_ratio}}</div>",
+                  "<h4>Model summary</h4>",
+                  "<div class=\"box\" dir=\"auto\">{{summary}}</div>",
+                  "<h4>Reference gist (English, for the human reviewer)</h4>",
+                  "<div class=\"box\">{{gist}}</div>",
+                  "<h4>Missing key facts</h4>",
+                  "<div class=\"box\">{{missingText}}</div>",
+                  "`, Object.assign({}, result, {",
+                  "    gist: row.english_gist,",
+                  "    missingText: missing.length ? missing.join(', ') : 'none'",
+                  "}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{requestBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/chat/completions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "chat",
+                "completions"
+              ]
+            },
+            "description": "Body is built by the pre-request script from the data file row. Do not send this on its own; use the Collection Runner."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -65,14 +65,31 @@ Leave that running; in Postman use base URL `http://localhost:8080`:
 }
 ```
 
-The multilingual Postman collection and dataset (24 conversations: en, hi, pa, ar, ur, bn, ta,
-te, mr, gu, es, fr, de, pt, ru, id, zh, ja, ko, Hinglish, cross-lingual) are in
-`../gemma3-4B-archive-ec2-plan/postman/` and will be brought into this repo at the testing step.
+### Multilingual evaluation in Postman
+
+| File | Purpose |
+|---|---|
+| `postman/gemma3-summarization.postman_collection.json` | Requests and automatic checks |
+| `postman/gemma3-uat-port-forward.postman_environment.json` | `baseUrl`, `apiKey` (empty — paste yours), model settings |
+| `postman/data/multilingual-conversations.json` | 24 test conversations: en, hi, pa, ar, ur, bn, ta, te, mr, gu, es, fr, de, pt, ru, id, zh, ja, ko, Hinglish + 4 cross-lingual (hi→en, pa→en, ar→en, en→hi) |
+| `evaluation/review-sheet.csv` | Sheet for human scoring of each summary |
+
+1. Postman → **Import** the collection and the environment; select environment
+   **Gemma3 UAT (port-forward)**; paste the API key into `apiKey`
+   (it is marked secret; don't export or share the environment once the key is in it).
+2. Run folder **1. Smoke checks**: health, 401 without key, list models, one example.
+3. Collection **Run** → choose folder **2. Evaluation** → *Select file* →
+   `postman/data/multilingual-conversations.json` → Run (expect ~30–90 s per row).
+4. Each row is checked automatically for: HTTP 200, non-empty summary, not cut off,
+   written in the requested script (e.g. Gurmukhi for Punjabi, Arabic script for Arabic),
+   and that key facts (order numbers, amounts, dates) are copied exactly.
+   Open each response to read the summary and score it in `evaluation/review-sheet.csv`.
 
 ## Operating notes
 
-- **Speed:** CPU only. Expect roughly a few seconds to start answering and ~5–15 tokens/s;
-  a 4-sentence summary takes ~10–40 s. One request at a time (`--parallel 1`).
+- **Speed:** CPU only, on shared nodes. First deploy measured ~9.5 tokens/s reading the
+  input and ~5.3 tokens/s writing; a summary of a typical chat takes ~30–90 s.
+  One request at a time (`--parallel 1`).
 - **Spot nodes:** the pod may be moved if AWS reclaims a node; it restarts by itself in a few
   minutes (the image is ~3.5 GB to pull).
 - **Save capacity:** run `ACTION=stop` when not testing, `start` to resume.
