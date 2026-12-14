@@ -44,7 +44,7 @@ spec:
           imagePullPolicy: IfNotPresent
           args:
             - "--model"
-            - "/models/gemma-3-4b-it-Q4_K_M.gguf"
+            - "/models/model.gguf"    # Gemma 3 4B Q4_0 (see docker/Dockerfile)
             - "--alias"
             - "gemma-3-4b-it"
             - "--ctx-size"
@@ -52,7 +52,11 @@ spec:
             - "--parallel"
             - "1"             # one request at a time (predictable latency on CPU)
             - "--threads"
-            - "4"             # keep equal to the CPU limit below
+            - "3"             # = guaranteed CPUs below; more threads than guaranteed
+            - "--threads-batch"   #   cores makes all threads stall on a busy node
+            - "3"
+            - "--flash-attn"
+            - "on"            # faster attention over long transcripts
             - "--n-predict"
             - "1024"          # hard cap on generated tokens
             - "--jinja"       # use Gemma's own chat template from the GGUF
@@ -65,13 +69,15 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+          # requests == limits gives the pod "Guaranteed" QoS: it always gets its
+          # 3 CPUs even when other workloads on the shared node are busy.
           resources:
             requests:
-              cpu: "2"
+              cpu: "3"
               memory: 5Gi
             limits:
-              cpu: "4"
-              memory: 6Gi
+              cpu: "3"
+              memory: 5Gi
           # /health needs no API key; returns 503 while the model is loading.
           startupProbe:
             httpGet:

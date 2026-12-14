@@ -67,8 +67,9 @@ delete = remove our Deployment, Service and Secret (needs CONFIRM_DELETE)''')
                     done
                     printf '%-8s %-12s %s\n' create pods/portforward "$(kubectl auth can-i create pods/portforward -n ${K8S_NAMESPACE})"
                     echo "== Spot nodes (allocatable) =="
-                    kubectl get nodes -l eks.amazonaws.com/capacityType=SPOT -o custom-columns=NAME:.metadata.name,TYPE:.metadata.labels.node\\.kubernetes\\.io/instance-type,CPU:.status.allocatable.cpu,MEM:.status.allocatable.memory
-                    echo "== Spot nodes (already requested by pods) =="
+                    kubectl get nodes -l eks.amazonaws.com/capacityType=SPOT -L node.kubernetes.io/instance-type
+                    kubectl get nodes -l eks.amazonaws.com/capacityType=SPOT -o custom-columns=NAME:.metadata.name,CPU:.status.allocatable.cpu,MEM:.status.allocatable.memory
+                    echo "== Spot nodes (already requested by pods; our pod needs 3 CPU / 5Gi free on one node) =="
                     for n in $(kubectl get nodes -l eks.amazonaws.com/capacityType=SPOT -o name); do
                       echo "--- $n"
                       kubectl describe "$n" | grep -A 6 'Allocated resources'

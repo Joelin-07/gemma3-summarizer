@@ -18,3 +18,10 @@ pf.log
 .claude/settings.local.json
 .vscode/
 .idea/
+
+# Real chat exports and their summaries contain guest data: never commit
+*Chat Transcripts*
+*Stages and Prompts*
+*summaries*.txt
+*summaries*.csv
+*summaries*.json

@@ -1,6 +1,6 @@
 # Gemma 3 4B — multilingual conversation summarizer (UAT)
 
-Google **Gemma 3 4B Instruct** (GGUF Q4_K_M, from the public `ggml-org/gemma-3-4b-it-GGUF`
+Google **Gemma 3 4B Instruct** (GGUF Q4_0, from the public `bartowski/google_gemma-3-4b-it-GGUF`
 repo — no Hugging Face token needed) served by the **llama.cpp server** as one pod in the
 `echo-uat` namespace. Built and deployed by Jenkins.
 
@@ -16,7 +16,7 @@ You ── kubectl port-forward ──► Service gemma3-summarizer-uat:8080 (in
 | File | Purpose |
 |---|---|
 | `docker/Dockerfile` | llama.cpp server `v1.1.1` + the Gemma GGUF baked in |
-| `k8s/gemma3-summarizer.yaml` | Deployment (1 pod, Spot nodes, 2–4 CPU, 5–6 GiB) + ClusterIP Service |
+| `k8s/gemma3-summarizer.yaml` | Deployment (1 pod, Spot nodes, 3 CPU / 5 GiB guaranteed) + ClusterIP Service |
 | `Jenkinsfile` | Actions: `check`, `deploy`, `status`, `stop`, `start`, `delete` |
 
 ## What it changes (and what it doesn't)
@@ -87,10 +87,11 @@ Leave that running; in Postman use base URL `http://localhost:8080`:
 
 ## Operating notes
 
-- **Speed:** CPU only, on shared nodes. First deploy measured ~9.5 tokens/s reading the
-  input and ~5.3 tokens/s writing; a summary of a typical chat takes ~30–90 s.
+- **Speed:** CPU only, on shared nodes. With Q4_K_M and 4 shared threads we measured ~15 tokens/s
+  reading the input and ~5 tokens/s writing: 2–3.5 min per typical chat. Q4_0, 3 guaranteed
+  CPUs and flash attention are meant to speed this up; summaries must run in the background.
   One request at a time (`--parallel 1`).
 - **Spot nodes:** the pod may be moved if AWS reclaims a node; it restarts by itself in a few
-  minutes (the image is ~3.5 GB to pull).
+  minutes (the image is ~3.4 GB to pull).
 - **Save capacity:** run `ACTION=stop` when not testing, `start` to resume.
 - **Tuning** (context size, threads, CPU/memory) lives in the k8s file: edit, push, run `deploy`.
