@@ -3,7 +3,7 @@
 #
 # Everything here is new and named gemma3-summarizer-uat; nothing existing in
 # echo-uat is modified. Applied by this repo's Jenkinsfile, which also:
-#   - replaces IMAGE_PLACEHOLDER below with the freshly built ECR image
+#   - fills in the image and model-name placeholders below
 #   - creates the Secret gemma3-summarizer-uat-api-key from a Jenkins credential
 #
 # Internal only: ClusterIP Service, no Ingress / LoadBalancer.
@@ -44,9 +44,9 @@ spec:
           imagePullPolicy: IfNotPresent
           args:
             - "--model"
-            - "/models/model.gguf"    # Gemma 3 4B Q4_0 (see docker/Dockerfile)
+            - "/models/model.gguf"    # the model chosen in Jenkins (MODEL parameter)
             - "--alias"
-            - "gemma-3-4b-it"
+            - "MODEL_ALIAS_PLACEHOLDER"   # set by Jenkins, e.g. gemma-3-4b-it
             - "--ctx-size"
             - "8192"          # max tokens of conversation + summary per request
             - "--parallel"
@@ -59,7 +59,9 @@ spec:
             - "on"            # faster attention over long transcripts
             - "--n-predict"
             - "1024"          # hard cap on generated tokens
-            - "--jinja"       # use Gemma's own chat template from the GGUF
+            - "--jinja"       # use the model's own chat template from the GGUF
+            - "--reasoning-budget"
+            - "0"             # no "thinking" (Qwen3); no effect on Gemma
           env:
             - name: LLAMA_API_KEY
               valueFrom:

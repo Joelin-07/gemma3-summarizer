@@ -1,4 +1,6 @@
-# Gemma 3 4B Instruct (GGUF, Q4_0) served by the llama.cpp HTTP server.
+# A small instruct model (GGUF) served by the llama.cpp HTTP server.
+# Default: Gemma 3 4B Instruct Q4_0. Jenkins overrides the MODEL_* build args
+# to build another model (see the MODELS list in the Jenkinsfile).
 #
 # The model is downloaded at build time from a public (non-gated) Hugging Face
 # repo, pinned to an exact commit, and its SHA-256 is verified, so no Hugging

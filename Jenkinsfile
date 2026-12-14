@@ -10,6 +10,21 @@
 // Jenkins credential needed (in the gemma3-summarizer folder):
 //   gemma3-llama-api-key  (Secret text) — the API key clients must send
 
+// Models selectable in the MODEL parameter. Each is a public (non-gated) GGUF,
+// pinned to an exact Hugging Face commit and verified by SHA-256 at build time.
+// Only one model runs at a time: deploy replaces the pod with the chosen model.
+def MODELS = [
+    'gemma3-4b'  : [repo: 'bartowski/google_gemma-3-4b-it-GGUF', rev: '71506238f970075ca85125cd749c28b1b0eee84e',
+                    file: 'google_gemma-3-4b-it-Q4_0.gguf', sha256: '824eac1a66f41074afa1e4dc8834216505c32175878b44a929c50c1baf05720e',
+                    alias: 'gemma-3-4b-it'],
+    'gemma3n-e2b': [repo: 'unsloth/gemma-3n-E2B-it-GGUF', rev: 'd7bd20d510eff26f3f95260c50f032fee8931a35',
+                    file: 'gemma-3n-E2B-it-Q4_0.gguf', sha256: '257b9e470a88e287aa72968726701142264f0092fd5af74f256e9c1ce522a06a',
+                    alias: 'gemma-3n-e2b-it'],
+    'qwen3-1.7b' : [repo: 'unsloth/Qwen3-1.7B-GGUF', rev: 'd7f544eead698dbd1f15126ef60b45a1e1933222',
+                    file: 'Qwen3-1.7B-Q4_0.gguf', sha256: 'c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5',
+                    alias: 'qwen3-1.7b'],
+]
+
 pipeline {
     agent any
 
@@ -22,6 +37,12 @@ status = show our pod, events and recent logs
 stop   = scale to 0 (frees the node capacity, keeps everything else)
 start  = scale back to 1
 delete = remove our Deployment, Service and Secret (needs CONFIRM_DELETE)''')
+        choice(name: 'MODEL',
+               choices: ['gemma3-4b', 'gemma3n-e2b', 'qwen3-1.7b'],
+               description: '''Model to build and deploy (used by ACTION=deploy only; one model runs at a time)
+gemma3-4b   = Gemma 3 4B Instruct, Q4_0 (current, best quality)
+gemma3n-e2b = Gemma 3n E2B Instruct, Q4_0 (~2B effective, faster)
+qwen3-1.7b  = Qwen3 1.7B, Q4_0, thinking disabled (fastest)''')
         booleanParam(name: 'CONFIRM_DELETE', defaultValue: false,
                      description: 'Must be ticked for ACTION=delete.')
     }
@@ -39,7 +60,6 @@ delete = remove our Deployment, Service and Secret (needs CONFIRM_DELETE)''')
         APP_NAME        = 'gemma3-summarizer-uat'
         API_SECRET_NAME = 'gemma3-summarizer-uat-api-key'
         MANIFEST        = 'k8s/gemma3-summarizer.yaml'
-        MODEL_ALIAS     = 'gemma-3-4b-it'
         // Local port on the Jenkins agent for the smoke test port-forward.
         PF_PORT         = '18080'
     }
@@ -86,13 +106,22 @@ delete = remove our Deployment, Service and Secret (needs CONFIRM_DELETE)''')
             }
         }
 
-        stage('Resolve registry') {
+        stage('Resolve registry & model') {
             when { expression { params.ACTION == 'deploy' } }
             steps {
                 script {
                     // Looked up at run time so the AWS account ID is not stored in this repo.
                     def account = sh(returnStdout: true, script: 'aws sts get-caller-identity --query Account --output text').trim()
                     env.ECR_REGISTRY = "${account}.dkr.ecr.${env.AWS_REGION}.amazonaws.com"
+                    def m = MODELS[params.MODEL]
+                    if (m == null) { error("Unknown MODEL: ${params.MODEL}") }
+                    env.MODEL_REPO     = m.repo
+                    env.MODEL_REVISION = m.rev
+                    env.MODEL_FILE     = m.file
+                    env.MODEL_SHA256   = m.sha256
+                    env.MODEL_ALIAS    = m.alias
+                    env.IMAGE_TAG      = "v${env.BUILD_NUMBER}-${params.MODEL}"
+                    echo "Model: ${params.MODEL} -> ${m.repo}@${m.rev}/${m.file} (alias ${m.alias}), image tag ${env.IMAGE_TAG}"
                 }
             }
         }
@@ -118,16 +147,16 @@ delete = remove our Deployment, Service and Secret (needs CONFIRM_DELETE)''')
             steps {
                 sh '''
                     set -e
-                    IMAGE="${ECR_REGISTRY}/${ECR_REPO}:v${BUILD_NUMBER}"
+                    IMAGE="${ECR_REGISTRY}/${ECR_REPO}:${IMAGE_TAG}"
                     aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_REGISTRY}
-                    docker build --platform linux/amd64 -f docker/Dockerfile -t "$IMAGE" docker/
+                    docker build --platform linux/amd64 --build-arg MODEL_REPO="$MODEL_REPO" --build-arg MODEL_REVISION="$MODEL_REVISION" --build-arg MODEL_FILE="$MODEL_FILE" --build-arg MODEL_SHA256="$MODEL_SHA256" -f docker/Dockerfile -t "$IMAGE" docker/
                     docker push "$IMAGE"
                 '''
             }
             post {
                 always {
                     // Remove only the image this build created (it is safely in ECR).
-                    sh 'docker rmi "${ECR_REGISTRY}/${ECR_REPO}:v${BUILD_NUMBER}" >/dev/null 2>&1 || true'
+                    sh 'docker rmi "${ECR_REGISTRY}/${ECR_REPO}:${IMAGE_TAG}" >/dev/null 2>&1 || true'
                 }
             }
         }
@@ -143,8 +172,8 @@ delete = remove our Deployment, Service and Secret (needs CONFIRM_DELETE)''')
                 }
                 sh '''
                     set -e
-                    IMAGE="${ECR_REGISTRY}/${ECR_REPO}:v${BUILD_NUMBER}"
-                    sed "s#IMAGE_PLACEHOLDER#${IMAGE}#" ${MANIFEST} | kubectl apply -f -
+                    IMAGE="${ECR_REGISTRY}/${ECR_REPO}:${IMAGE_TAG}"
+                    sed -e "s#IMAGE_PLACEHOLDER#${IMAGE}#" -e "s#MODEL_ALIAS_PLACEHOLDER#${MODEL_ALIAS}#" ${MANIFEST} | kubectl apply -f -
                     if ! kubectl rollout status deployment/${APP_NAME} -n ${K8S_NAMESPACE} --timeout=20m; then
                       echo "Rollout did not finish. Pod details:"
                       kubectl describe pod -n ${K8S_NAMESPACE} -l app=${APP_NAME} | tail -n 40
