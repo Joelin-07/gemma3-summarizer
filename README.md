@@ -16,7 +16,7 @@ You ── kubectl port-forward ──► Service gemma3-summarizer-uat:8080 (in
 | File | Purpose |
 |---|---|
 | `docker/Dockerfile` | llama.cpp server `v1.1.1` + the Gemma GGUF baked in |
-| `k8s/gemma3-summarizer.yaml` | Deployment (1 pod, Spot nodes, 3 CPU / 5 GiB guaranteed) + ClusterIP Service |
+| `k8s/gemma3-summarizer.yaml` | Deployment (1 pod, Spot nodes, 6 CPU / 5 GiB guaranteed) + ClusterIP Service |
 | `Jenkinsfile` | Actions: `check`, `deploy`, `status`, `stop`, `start`, `delete` |
 
 ## What it changes (and what it doesn't)
@@ -88,7 +88,7 @@ Leave that running; in Postman use base URL `http://localhost:8080`:
 ## Operating notes
 
 - **Speed:** CPU only, on shared nodes. With Q4_K_M and 4 shared threads we measured ~15 tokens/s
-  reading the input and ~5 tokens/s writing: 2–3.5 min per typical chat. Q4_0, 3 guaranteed
+  reading the input and ~5 tokens/s writing: 2–3.5 min per typical chat. Q4_0, 6 guaranteed
   CPUs and flash attention are meant to speed this up; summaries must run in the background.
   One request at a time (`--parallel 1`).
 - **Spot nodes:** the pod may be moved if AWS reclaims a node; it restarts by itself in a few

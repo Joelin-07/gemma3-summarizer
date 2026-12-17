@@ -52,9 +52,9 @@ spec:
             - "--parallel"
             - "1"             # one request at a time (predictable latency on CPU)
             - "--threads"
-            - "3"             # = guaranteed CPUs below; more threads than guaranteed
+            - "6"             # = guaranteed CPUs below; more threads than guaranteed
             - "--threads-batch"   #   cores makes all threads stall on a busy node
-            - "3"
+            - "6"
             - "--flash-attn"
             - "on"            # faster attention over long transcripts
             - "--n-predict"
@@ -72,13 +72,13 @@ spec:
             - name: http
               containerPort: 8080
           # requests == limits gives the pod "Guaranteed" QoS: it always gets its
-          # 3 CPUs even when other workloads on the shared node are busy.
+          # 6 CPUs even when other workloads on the shared node are busy.
           resources:
             requests:
-              cpu: "3"
+              cpu: "6"
               memory: 5Gi
             limits:
-              cpu: "3"
+              cpu: "6"
               memory: 5Gi
           # /health needs no API key; returns 503 while the model is loading.
           startupProbe:
